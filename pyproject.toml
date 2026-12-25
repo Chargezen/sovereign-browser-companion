@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sovereign-browser-companion"
+version = "1.0.0"
+description = "Chargezen Enterprise & MSP Sovereign Browser Companion — MV3 Chrome/Edge extension + local loopback/Native-Messaging bridge wired to Chargezen-Pulse-10M-ONNX and Chargezen-Gate-4B"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "onnxruntime>=1.19.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+cz-browser-bridge = "sovereign_browser_bridge.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = [
+    "src",
+    "../chargezen-pulse-onnx/src",
+    "/Users/jerryabrahamson/.gemini/antigravity/scratch/chargezen-content-studio/src",
+]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

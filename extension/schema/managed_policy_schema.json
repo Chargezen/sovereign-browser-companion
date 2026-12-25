@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-03/schema#",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "title": "Enterprise or MSP Client Tenant Identifier",
+      "description": "Canonical tenant_id isolating Chargezen-Pulse-10M-ONNX 2 KB recurrent entity state and Chargezen-Gate-4B ACL checks.",
+      "type": "string"
+    },
+    "msp_org_id": {
+      "title": "Managing MSP Organization Identifier",
+      "description": "Parent MSP organization identifier attached to OCSF v1.3.0 Class 2004 alerts and audit receipts.",
+      "type": "string"
+    },
+    "bridge_url": {
+      "title": "Local Loopback Bridge URL",
+      "description": "Loopback HTTP endpoint for cz-browser-bridge. Must target 127.0.0.1 (e.g., http://127.0.0.1:43119).",
+      "type": "string"
+    },
+    "bridge_token": {
+      "title": "256-Bit Local Bridge Pairing Token",
+      "description": "MDM-provisioned or locally paired 256-bit shared token sent in X-Chargezen-Bridge-Token.",
+      "type": "string"
+    },
+    "transport_mode": {
+      "title": "Local Bridge Transport Mode",
+      "description": "Select 'loopback_http' (127.0.0.1 with X-Chargezen-Bridge-Token) or 'native_messaging' (Chrome stdio host com.chargezen.sovereign_bridge).",
+      "type": "string",
+      "enum": [
+        "loopback_http",
+        "native_messaging"
+      ]
+    },
+    "shadow_ai_domains": {
+      "title": "Monitored Consumer Shadow-AI Domains",
+      "description": "Consumer LLM web domains where outbound paste, drop, and prompt submissions pass through inline Shadow-AI DLP.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowed_portal_origins": {
+      "title": "Authorized Legacy Web Portal Origins",
+      "description": "HTTPS origins where Company Brain form auto-drafting and PSA summarization are permitted.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fail_closed_private": {
+      "title": "Fail-Closed When Local Bridge Is Offline",
+      "description": "When true (default), sensitive pastes on Shadow-AI domains and all portal automations block fail-closed if cz-browser-bridge is unreachable.",
+      "type": "boolean"
+    },
+    "psa_alert_sink": {
+      "title": "Downstream PSA / SIEM Webhook Target",
+      "description": "Target connector profile for HMAC-SHA256 signed OCSF v1.3.0 Class 2004 findings.",
+      "type": "string",
+      "enum": [
+        "connectwise_manage",
+        "halopsa",
+        "servicenow",
+        "pagerduty_events_v2",
+        "slack"
+      ]
+    }
+  }
+}

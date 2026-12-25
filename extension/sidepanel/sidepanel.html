@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chargezen Sovereign Companion</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main class="cz-shell">
+      <header class="cz-header">
+        <div class="cz-badge-row">
+          <span class="cz-loopback-pill" id="egress-badge">0 B Cloud Egress · 127.0.0.1</span>
+          <span class="cz-status-dot" id="bridge-health-pill" data-online="false">Checking bridge</span>
+        </div>
+        <h1 class="cz-title">Sovereign Browser Companion</h1>
+        <p class="cz-subtitle">Inline Shadow-AI DLP and Gate-4B portal automation inside your signed-in tab.</p>
+      </header>
+
+      <section class="cz-card" aria-labelledby="policy-heading">
+        <div class="cz-eyebrow" id="policy-heading">Active MSP Tenant &amp; Local Engines</div>
+        <dl class="cz-kv-grid">
+          <div class="cz-kv-row">
+            <dt>MSP / Tenant</dt>
+            <dd id="tenant-label">msp_local_default / tenant_local_default</dd>
+          </div>
+          <div class="cz-kv-row">
+            <dt>Pulse-10M-ONNX</dt>
+            <dd id="pulse-status">Verifying SHA-256</dd>
+          </div>
+          <div class="cz-kv-row">
+            <dt>Chargezen-Gate-4B</dt>
+            <dd id="gate-status">P(PASS) &ge; 0.92 floor</dd>
+          </div>
+          <div class="cz-kv-row">
+            <dt>PSA OCSF Sink</dt>
+            <dd id="psa-sink-label">connectwise_manage</dd>
+          </div>
+        </dl>
+
+        <details class="cz-pairing-details" id="pairing-panel">
+          <summary class="cz-summary-toggle">Local Bridge Pairing (Dev / Unmanaged)</summary>
+          <form class="cz-pairing-form" id="pairing-form">
+            <label class="cz-field-label" for="input-tenant-id">Tenant ID</label>
+            <input class="cz-input" id="input-tenant-id" type="text" autocomplete="off" required />
+
+            <label class="cz-field-label" for="input-bridge-url">Loopback URL (127.0.0.1 only)</label>
+            <input class="cz-input" id="input-bridge-url" type="url" value="http://127.0.0.1:43119" required />
+
+            <label class="cz-field-label" for="input-bridge-token">256-Bit Pairing Token</label>
+            <input
+              class="cz-input"
+              id="input-bridge-token"
+              type="password"
+              placeholder="Paste X-Chargezen-Bridge-Token from cz-browser-bridge"
+              autocomplete="off"
+              required
+            />
+
+            <button class="cz-btn" type="submit">Save Loopback Pairing</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="cz-card" aria-labelledby="actions-heading">
+        <div class="cz-eyebrow" id="actions-heading">Signed-In Portal Actions</div>
+        <label class="cz-field-label" for="company-brain-json">Company Brain Facts (JSON workspace context)</label>
+        <textarea class="cz-textarea" id="company-brain-json" rows="4">{
+  "company_name": "Northwind Dental Partners",
+  "ticket_summary": "Quarterly HIPAA firewall rule audit completed",
+  "contact_email": "ops@northwind-dental.example",
+  "account_code": "NW-44810"
+}</textarea>
+
+        <div class="cz-btn-stack">
+          <button class="cz-btn" data-primary="true" id="btn-auto-draft" type="button">
+            Auto-Draft Portal Form from Company Brain
+          </button>
+          <button class="cz-btn" id="btn-summarize-psa" type="button">
+            Scan Page &amp; Summarize to PSA/CRM
+          </button>
+        </div>
+        <div class="cz-status-banner" id="action-result-box" hidden></div>
+      </section>
+
+      <section class="cz-card" id="hold-approval-card" aria-labelledby="hold-heading" hidden>
+        <div class="cz-eyebrow" data-tone="warning" id="hold-heading">HOLD_FOR_HUMAN_OK · Single-Use Nonce</div>
+        <p class="cz-hold-title" id="hold-action-summary"></p>
+        <div class="cz-code-line" id="hold-action-sha"></div>
+        <div class="cz-btn-row">
+          <button class="cz-btn" data-primary="true" id="btn-approve-once" type="button">Approve Once</button>
+          <button class="cz-btn" id="btn-reject-hold" type="button">Reject</button>
+        </div>
+      </section>
+
+      <section class="cz-card" aria-labelledby="audit-heading">
+        <div class="cz-card-head-row">
+          <div class="cz-eyebrow" id="audit-heading">Immutable SHA-256 Audit Receipts</div>
+          <button class="cz-link-btn" id="btn-refresh-audit" type="button">Refresh</button>
+        </div>
+        <ul class="cz-audit-list" id="audit-list">
+          <li class="cz-audit-empty">No browser actions recorded in this session yet.</li>
+        </ul>
+      </section>
+    </main>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

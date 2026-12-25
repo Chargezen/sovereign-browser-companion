@@ -1,0 +1,35 @@
+{
+  "extension_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "intune_settings_catalog": {
+    "chrome_extension_install_forcelist": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;https://clients2.google.com/service/update2/crx"
+    ],
+    "chrome_registry_policy_key": "HKLM\\SOFTWARE\\Policies\\Google\\Chrome\\3rdparty\\extensions\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\policy",
+    "edge_extension_install_forcelist": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;https://edge.microsoft.com/extensionwebstorebase/v1/crx"
+    ],
+    "edge_registry_policy_key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\3rdparty\\extensions\\aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\policy"
+  },
+  "managed_policy": {
+    "allowed_portal_origins": [
+      "https://portal.northwind-dental.example"
+    ],
+    "bridge_url": "http://127.0.0.1:43119",
+    "fail_closed_private": true,
+    "msp_org_id": "acme-managed-security",
+    "psa_alert_sink": "connectwise_manage",
+    "shadow_ai_domains": [
+      "chatgpt.com",
+      "claude.ai",
+      "perplexity.ai",
+      "gemini.google.com",
+      "copilot.microsoft.com"
+    ],
+    "tenant_id": "northwind-dental",
+    "transport_mode": "loopback_http"
+  },
+  "msp_org_id": "acme-managed-security",
+  "product": "Chargezen Sovereign Browser Companion",
+  "schema_version": "1.0",
+  "tenant_id": "northwind-dental"
+}

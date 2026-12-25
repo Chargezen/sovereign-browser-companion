@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>ExtensionSettings</key>
+			<dict>
+				<key>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</key>
+				<dict>
+					<key>installation_mode</key>
+					<string>force_installed</string>
+					<key>runtime_allowed_hosts</key>
+					<array>
+						<string>http://127.0.0.1</string>
+					</array>
+					<key>toolbar_pin</key>
+					<string>force_pinned</string>
+					<key>update_url</key>
+					<string>https://clients2.google.com/service/update2/crx</string>
+				</dict>
+			</dict>
+			<key>PayloadDescription</key>
+			<string>Force-installs and pins Chargezen Sovereign Browser Companion in Chrome.</string>
+			<key>PayloadDisplayName</key>
+			<string>Google Chrome ExtensionSettings</string>
+			<key>PayloadIdentifier</key>
+			<string>com.chargezen.companion.northwind-dental.chrome.settings</string>
+			<key>PayloadType</key>
+			<string>com.google.Chrome</string>
+			<key>PayloadUUID</key>
+			<string>FABAE96B-3674-5EE8-A618-E6263CEB8419</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>PayloadDescription</key>
+			<string>Managed MSP tenant policy for Chargezen Sovereign Browser Companion (Chrome).</string>
+			<key>PayloadDisplayName</key>
+			<string>Chargezen Companion Managed Policy (northwind-dental)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.chargezen.companion.northwind-dental.chrome.policy</string>
+			<key>PayloadType</key>
+			<string>com.google.Chrome.extensions.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</string>
+			<key>PayloadUUID</key>
+			<string>9CCE725A-72C2-56B3-B1D6-9268D139816E</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>allowed_portal_origins</key>
+			<array>
+				<string>https://portal.northwind-dental.example</string>
+			</array>
+			<key>bridge_url</key>
+			<string>http://127.0.0.1:43119</string>
+			<key>fail_closed_private</key>
+			<true/>
+			<key>msp_org_id</key>
+			<string>acme-managed-security</string>
+			<key>psa_alert_sink</key>
+			<string>connectwise_manage</string>
+			<key>shadow_ai_domains</key>
+			<array>
+				<string>chatgpt.com</string>
+				<string>claude.ai</string>
+				<string>perplexity.ai</string>
+				<string>gemini.google.com</string>
+				<string>copilot.microsoft.com</string>
+			</array>
+			<key>tenant_id</key>
+			<string>northwind-dental</string>
+			<key>transport_mode</key>
+			<string>loopback_http</string>
+		</dict>
+		<dict>
+			<key>PayloadDescription</key>
+			<string>Managed MSP tenant policy for Chargezen Sovereign Browser Companion (Edge).</string>
+			<key>PayloadDisplayName</key>
+			<string>Chargezen Companion Edge Managed Policy (northwind-dental)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.chargezen.companion.northwind-dental.edge.policy</string>
+			<key>PayloadType</key>
+			<string>com.microsoft.Edge.extensions.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</string>
+			<key>PayloadUUID</key>
+			<string>3D1D5277-9D59-5D9D-B657-D35F717EF9A0</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>allowed_portal_origins</key>
+			<array>
+				<string>https://portal.northwind-dental.example</string>
+			</array>
+			<key>bridge_url</key>
+			<string>http://127.0.0.1:43119</string>
+			<key>fail_closed_private</key>
+			<true/>
+			<key>msp_org_id</key>
+			<string>acme-managed-security</string>
+			<key>psa_alert_sink</key>
+			<string>connectwise_manage</string>
+			<key>shadow_ai_domains</key>
+			<array>
+				<string>chatgpt.com</string>
+				<string>claude.ai</string>
+				<string>perplexity.ai</string>
+				<string>gemini.google.com</string>
+				<string>copilot.microsoft.com</string>
+			</array>
+			<key>tenant_id</key>
+			<string>northwind-dental</string>
+			<key>transport_mode</key>
+			<string>loopback_http</string>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Deploys Chargezen Sovereign Browser Companion (0 B Cloud Egress) for MSP acme-managed-security / Tenant northwind-dental.</string>
+	<key>PayloadDisplayName</key>
+	<string>Chargezen Sovereign Browser Companion — acme-managed-security (northwind-dental)</string>
+	<key>PayloadIdentifier</key>
+	<string>com.chargezen.sovereign-browser-companion.acme-managed-security.northwind-dental</string>
+	<key>PayloadOrganization</key>
+	<string>acme-managed-security</string>
+	<key>PayloadRemovalDisallowed</key>
+	<true/>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>4BD437D9-B0FC-5133-8DD7-819890022071</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
