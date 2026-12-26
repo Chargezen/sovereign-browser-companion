@@ -12,6 +12,7 @@ from typing import Sequence
 import urllib.request
 
 from .bridge_engine import (
+    DEFAULT_HF_MODEL_REPO,
     DEFAULT_ONNX_DIR,
     DEFAULT_SHADOW_AI_DOMAINS,
     AsyncWebhookSink,
@@ -58,6 +59,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=Path,
         default=DEFAULT_ONNX_DIR,
         help="Path to verified Chargezen-Pulse-10M-ONNX directory (manifest.json + encoder_int8.onnx).",
+    )
+    parser.add_argument(
+        "--hf-repo",
+        default=DEFAULT_HF_MODEL_REPO,
+        help="Hugging Face Hub repo ID fetched via hf_hub_download when local --onnx-dir is absent.",
+    )
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Air-gapped mode: refuse any network download if local weights are missing.",
     )
     parser.add_argument(
         "--token-file",
@@ -126,6 +137,8 @@ async def _run_daemon(args: argparse.Namespace, token: str) -> None:
     engine = SovereignBrowserBridgeEngine(
         bridge_token=token,
         onnx_dir=args.onnx_dir,
+        hf_repo=args.hf_repo,
+        offline=args.offline,
         pulse_precision=args.precision,
         allowed_extension_ids=args.extension_id,
         gate_server_url=args.gate_server_url or None,
@@ -163,6 +176,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         engine = SovereignBrowserBridgeEngine(
             bridge_token=token,
             onnx_dir=args.onnx_dir,
+            hf_repo=args.hf_repo,
+            offline=args.offline,
             allowed_extension_ids=args.extension_id,
         )
         run_native_messaging_loop(engine, sys.stdin.buffer, sys.stdout.buffer)

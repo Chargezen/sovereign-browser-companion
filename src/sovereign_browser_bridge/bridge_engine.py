@@ -41,10 +41,12 @@ for _candidate_src in (_PULSE_SRC, _GATE_SRC):
         sys.path.insert(0, str(_candidate_src))
 
 from chargezen_pulse import (  # noqa: E402
+    DEFAULT_HF_MODEL_REPO,
     AsyncWebhookSink,
     PulseSidecarEngine,
     ScoreDecision,
     format_ocsf_detection_finding,
+    resolve_pulse_onnx_dir,
 )
 from chargezen_pulse.canonicalizer import redact_sensitive_text  # noqa: E402
 from content_studio.phase6_sovereign_gate.schema import (  # noqa: E402
@@ -281,7 +283,10 @@ class SovereignBrowserBridgeEngine:
         self,
         *,
         bridge_token: str,
-        onnx_dir: str | Path = DEFAULT_ONNX_DIR,
+        onnx_dir: str | Path | None = DEFAULT_ONNX_DIR,
+        hf_repo: str = DEFAULT_HF_MODEL_REPO,
+        offline: bool = False,
+        hub_downloader: Callable[..., str] | None = None,
         pulse_precision: str = "int8",
         allowed_extension_ids: Sequence[str] | None = None,
         allowed_extension_schemes: Sequence[str] = ALLOWED_EXTENSION_SCHEMES,
@@ -311,7 +316,13 @@ class SovereignBrowserBridgeEngine:
         self.nonce_ttl_sec = float(nonce_ttl_sec)
         self._clock = clock
 
-        self.pulse_engine = PulseSidecarEngine(onnx_dir=onnx_dir, precision=pulse_precision)
+        resolved_onnx = resolve_pulse_onnx_dir(
+            onnx_dir,
+            repo_id=hf_repo,
+            offline=offline,
+            downloader=hub_downloader,
+        )
+        self.pulse_engine = PulseSidecarEngine(onnx_dir=resolved_onnx, precision=pulse_precision)
         self.webhook_sink = webhook_sink or AsyncWebhookSink()
 
         self._nonces_by_token: dict[str, PendingApprovalNonce] = {}

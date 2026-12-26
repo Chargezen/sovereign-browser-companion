@@ -902,3 +902,61 @@ def test_native_messaging_stdio_framing_and_mdm_jamf_plutil_generation(tmp_path:
     nh_manifest = json.loads((nh_dir / "com.chargezen.sovereign_bridge.json").read_text(encoding="utf-8"))
     assert nh_manifest["allowed_origins"] == [f"{ALLOWED_EXT_ORIGIN}/"]
     assert nh_manifest["type"] == "stdio"
+
+
+def test_bridge_hub_cache_miss_resolution_and_offline_airgap_fail_closed(tmp_path: Path) -> None:
+    from chargezen_pulse import ManifestVerificationError
+    import shutil
+
+    calls: list[str] = []
+
+    def _fake_downloader(
+        *,
+        repo_id: str,
+        filename: str,
+        repo_type: str,
+        revision: str | None,
+        cache_dir: str | Path | None,
+        local_files_only: bool,
+    ) -> str:
+        calls.append(filename)
+        snap = tmp_path / "bridge_hf_snap"
+        (snap / "onnx").mkdir(parents=True, exist_ok=True)
+        if filename == "config.json":
+            p = snap / "config.json"
+            p.write_text('{"model_type": "chargezen_pulse"}\n', encoding="utf-8")
+            return str(p)
+        if filename == "chargezen-pulse-10m-v1.safetensors":
+            dst = snap / "chargezen-pulse-10m-v1.safetensors"
+            if not dst.exists():
+                shutil.copy2(DEFAULT_ONNX_DIR.parent / "chargezen-pulse-10m-v1.safetensors", dst)
+            return str(dst)
+        sub = filename.removeprefix("onnx/")
+        dst = snap / "onnx" / sub
+        if not dst.exists():
+            shutil.copy2(DEFAULT_ONNX_DIR / sub, dst)
+        return str(dst)
+
+    # 1. Air-gapped offline=True on missing path refuses network calls
+    try:
+        SovereignBrowserBridgeEngine(
+            bridge_token=generate_bridge_token(),
+            onnx_dir=tmp_path / "nonexistent_onnx",
+            offline=True,
+            hub_downloader=_fake_downloader,
+        )
+        raise AssertionError("Expected ManifestVerificationError when offline=True and weights missing")
+    except ManifestVerificationError:
+        pass
+    assert calls == []
+
+    # 2. Missing local path + offline=False resolves from HF Hub (including config.json) and verifies health
+    eng = SovereignBrowserBridgeEngine(
+        bridge_token=generate_bridge_token(),
+        onnx_dir=tmp_path / "nonexistent_onnx",
+        offline=False,
+        hub_downloader=_fake_downloader,
+    )
+    assert "config.json" in calls
+    assert eng.health_status()["ok"] is True
+
